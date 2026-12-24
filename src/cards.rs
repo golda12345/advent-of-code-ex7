@@ -3,10 +3,6 @@ use std::{
     collections::HashMap,
 };
 
-use crate::cards::HandType::{
-    FiveOfAKind, FourOfAKind, FullHouse, HighCard, OnePair, ThreeOfAKind, TwoPair,
-};
-
 fn find_first_diff(s1: &str, s2: &str) -> Option<(char, char)> {
     s1.chars().zip(s2.chars()).find(|(c1, c2)| c1 != c2)
 }
@@ -31,19 +27,19 @@ impl HandType {
         }
 
         if cards_count.values().any(|&c| c == 5) {
-            FiveOfAKind
+            HandType::FiveOfAKind
         } else if cards_count.values().any(|&c| c == 4) {
-            FourOfAKind
+            HandType::FourOfAKind
         } else if cards_count.values().any(|&c| c == 3) && cards_count.values().any(|&c| c == 2) {
-            FullHouse
+            HandType::FullHouse
         } else if cards_count.values().any(|&c| c == 3) {
-            ThreeOfAKind
+            HandType::ThreeOfAKind
         } else if cards_count.values().filter(|&&c| c == 2).count() == 2 {
-            TwoPair
+            HandType::TwoPair
         } else if cards_count.values().any(|&c| c == 2) {
-            OnePair
+            HandType::OnePair
         } else {
-            HighCard
+            HandType::HighCard
         }
     }
 }

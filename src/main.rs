@@ -1,9 +1,7 @@
 mod cards;
 mod parse_input;
 
-use std::error::Error;
-
-fn main() -> Result<(), Box<dyn Error>> {
+fn main() -> anyhow::Result<()> {
     let mut hands_bids = parse_input::parse("input.txt")?;
 
     hands_bids.sort();
